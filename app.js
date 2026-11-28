@@ -1422,7 +1422,10 @@ function openQuestionInStage(questionId) {
   renderQuestionTrackerGrid();
 
   // Smooth scroll Question Box into comfortable view
-  stageCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  stageCard.scrollIntoView({
+    behavior: 'smooth',
+    block: window.innerWidth <= 768 ? 'start' : 'nearest'
+  });
 }
 
 function renderMcqOptions(q) {
@@ -1854,7 +1857,7 @@ function renderAdminPortal() {
       const card = document.createElement('div');
       card.className = 'admin-q-item';
       card.innerHTML = `
-        <div style="flex:1; min-width:0;">
+        <div class="admin-q-item-main" style="flex:1; min-width:0;">
           <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.35rem;">
             <span class="q-badge q-badge-number" style="font-size:0.7rem; padding:0.15rem 0.55rem;">Q${idx + 1}</span>
             <span class="q-badge q-badge-category" style="font-size:0.7rem; padding:0.15rem 0.55rem;">${escapeHtml(q.category)}</span>
@@ -1862,15 +1865,15 @@ function renderAdminPortal() {
             <span class="q-badge q-badge-marks" style="font-size:0.7rem; padding:0.15rem 0.55rem;">${q.points} Marks • ${q.timer}s</span>
             ${q.answered ? '<span style="font-size:0.7rem; color:#34d399; font-weight:800;">✔ Answered</span>' : ''}
           </div>
-          <div style="font-weight:700; font-size:0.93rem; margin-bottom:0.25rem;">${escapeHtml(q.prompt)}</div>
-          <div style="font-size:0.8rem; color:var(--gold-light);">
+          <div style="font-weight:700; font-size:0.93rem; margin-bottom:0.25rem; line-height:1.45;">${escapeHtml(q.prompt)}</div>
+          <div style="font-size:0.8rem; color:var(--gold-light); line-height:1.4; word-break:break-word;">
             <strong>Answer:</strong> ${escapeHtml(
               q.type === 'mcq' ? `${['A', 'B', 'C', 'D'][q.correctIndex]}. ${q.options?.[q.correctIndex] || ''}` : q.answer
             )}
             ${q.reference ? `<span style="color:var(--text-dim);"> — ${escapeHtml(q.reference)}</span>` : ''}
           </div>
         </div>
-        <div style="display:flex; flex-direction:column; gap:0.35rem; flex-shrink:0;">
+        <div class="admin-q-item-actions" style="display:flex; flex-direction:column; gap:0.35rem; flex-shrink:0;">
           <button class="btn btn-sm" data-action="edit">✏ Edit</button>
           <button class="btn btn-sm" data-action="toggle">${q.answered ? '↺ Restore' : '✔ Mark Done'}</button>
           <button class="btn btn-sm btn-danger" data-action="delete">🗑 Delete</button>
@@ -1902,17 +1905,17 @@ function renderAdminPortal() {
     cListEl.innerHTML = '';
     state.contenders.forEach((c, idx) => {
       const row = document.createElement('div');
-      row.className = 'admin-q-item';
+      row.className = 'admin-q-item admin-contender-row';
       row.style.alignItems = 'center';
       row.innerHTML = `
-        <div style="display:flex; align-items:center; gap:0.75rem;">
-          <div style="width:18px; height:18px; border-radius:50%; background:${c.color || '#e61919'};"></div>
-          <div>
-            <div style="font-weight:800; font-size:0.96rem;">${escapeHtml(c.name)}</div>
+        <div class="admin-contender-main" style="display:flex; align-items:center; gap:0.75rem; min-width:0;">
+          <div style="width:18px; height:18px; border-radius:50%; flex-shrink:0; background:${c.color || '#e61919'};"></div>
+          <div style="min-width:0;">
+            <div style="font-weight:800; font-size:0.96rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(c.name)}</div>
             <div style="font-size:0.78rem; color:var(--text-dim);">${escapeHtml(c.group || '')} • Score: <strong style="color:var(--gold-bright);">${c.score} Marks</strong></div>
           </div>
         </div>
-        <div style="display:flex; gap:0.4rem;">
+        <div class="admin-contender-actions" style="display:flex; gap:0.4rem; flex-shrink:0;">
           <button class="btn btn-sm" data-action="up" ${idx === 0 ? 'disabled' : ''}>↑</button>
           <button class="btn btn-sm" data-action="down" ${idx === state.contenders.length - 1 ? 'disabled' : ''}>↓</button>
           <button class="btn btn-sm" data-action="edit">✏ Edit</button>
@@ -1990,6 +1993,7 @@ function loadQuestionIntoForm(q) {
   }
 
   document.getElementById('btnCancelEditQuestion').style.display = 'inline-flex';
+  document.getElementById('questionForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function resetQuestionForm() {
@@ -2021,6 +2025,7 @@ function loadContenderIntoForm(c) {
   document.getElementById('cFormScore').value = c.score || 0;
   document.getElementById('cFormColor').value = c.color || '#e61919';
   document.getElementById('btnCancelEditContender').style.display = 'inline-flex';
+  document.getElementById('contenderForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function resetContenderForm() {

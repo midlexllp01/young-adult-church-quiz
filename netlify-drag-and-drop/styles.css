@@ -1617,92 +1617,383 @@ button, a, label, [role="button"] { touch-action: manipulation; -webkit-tap-high
 }
 
 /* Phone-first layout and touch targets */
-@media (max-width: 600px) {
-  html, body { min-width: 320px; overflow-x: hidden; }
+@media (max-width: 768px) {
+  html, body { min-width: 320px; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
   body { font-size: 15px; }
-  .app-header { gap: .65rem; padding: .75rem; }
-  .brand-cluster { gap: .65rem; min-width: 0; }
-  .logo-wrapper { width: 44px; height: 44px; border-radius: 10px; }
-  .brand-titles { min-width: 0; }
-  .org-badge { font-size: .56rem; letter-spacing: .11em; }
-  .game-title { font-size: clamp(.94rem, 4.8vw, 1.18rem); line-height: 1.1; }
-  .game-subtitle { font-size: .67rem; }
-  .turn-spotlight { flex: 1 1 100%; display: grid; grid-template-columns: 1fr auto; gap: .35rem .6rem; padding: .55rem .65rem; }
-  .turn-spotlight > div:first-child { min-width: 0; }
-  .turn-spotlight-label { font-size: .65rem; }
-  .turn-spotlight-name { max-width: 55vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .turn-spotlight-score { font-size: .8rem; }
-  #btnNextTurnHeader { grid-column: 1 / -1; min-height: 40px; }
-  .header-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .4rem; }
-  .header-actions .btn, .header-actions .stat-pill { min-width: 0; min-height: 42px; padding: .5rem .45rem; font-size: .72rem !important; white-space: normal; text-align: center; }
-  #cloudSyncStatusPill { grid-column: 1 / -1; }
-  .game-layout { gap: .75rem; padding: .7rem .55rem 1.5rem; }
+
+  /* Compact, thumb-friendly mobile broadcast header */
+  .app-header {
+    gap: .55rem;
+    padding: .65rem .75rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .brand-cluster {
+    gap: .6rem;
+    min-width: 0;
+    width: 100%;
+    align-items: center;
+  }
+  .logo-wrapper { width: 42px; height: 42px; border-radius: 10px; }
+  .brand-titles { min-width: 0; flex: 1; }
+  .org-badge { font-size: .56rem; letter-spacing: .1em; }
+  .game-title { font-size: clamp(.95rem, 4.6vw, 1.22rem); line-height: 1.15; }
+  .game-subtitle { font-size: .68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Single-row Hot Seat bar on mobile */
+  .turn-spotlight {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .45rem .65rem;
+    border-radius: 9px;
+  }
+  .turn-spotlight > div:first-child { min-width: 0; flex: 1; }
+  .turn-spotlight-label { font-size: .6rem; letter-spacing: .08em; }
+  .turn-spotlight-name {
+    font-size: .9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .turn-spotlight-score {
+    font-size: .76rem;
+    padding: .2rem .55rem;
+    flex-shrink: 0;
+  }
+  #btnNextTurnHeader {
+    min-height: 36px;
+    padding: .35rem .65rem;
+    font-size: .74rem;
+    flex-shrink: 0;
+  }
+
+  /* Compact action bar in header */
+  .header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .35rem;
+  }
+  #cloudSyncStatusPill {
+    grid-column: 1 / -1;
+    justify-content: center;
+    min-height: 30px !important;
+    padding: .25rem .5rem !important;
+    font-size: .68rem !important;
+  }
+  .header-actions .btn {
+    min-width: 0;
+    min-height: 38px;
+    padding: .4rem .35rem;
+    font-size: .71rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    justify-content: center;
+  }
+
+  /* Main game stage & wheel on mobile */
+  .game-layout { gap: .75rem; padding: .65rem .55rem 2rem; }
   .main-stage-column, .sidebar-column { gap: .75rem; }
   .stage-card { border-radius: 12px; }
-  .wheel-stage-card { padding: .85rem; }
-  .wheel-stage-grid { gap: .9rem; }
-  .wheel-canvas-container { width: min(82vw, 340px); max-width: 100%; }
+  .wheel-stage-card { padding: .85rem .75rem; }
+  .wheel-stage-grid { grid-template-columns: 1fr; gap: .85rem; }
+  .wheel-canvas-container {
+    width: min(82vw, 320px);
+    max-width: 100%;
+  }
+  .wheel-center-btn {
+    width: 68px;
+    height: 68px;
+    border-width: 3px;
+  }
+  .wheel-center-btn img,
+  .wheel-center-btn svg {
+    width: 34px;
+    height: 34px;
+  }
+  .wheel-center-btn span {
+    font-size: .54rem;
+    padding: 1px 5px;
+  }
+  .wheel-pointer {
+    right: -6px;
+    width: 40px;
+    height: 32px;
+  }
   .wheel-controls-panel { gap: .65rem; }
-  .wheel-status-banner { padding: .8rem; }
-  .wheel-status-headline { font-size: 1.08rem; }
-  .wheel-status-sub { font-size: .82rem; line-height: 1.45; }
-  .spin-cta-button { min-height: 52px; width: 100%; }
-  .wheel-filter-row { display: grid; grid-template-columns: 1fr; gap: .55rem; }
-  .wheel-filter-row .control-group { width: 100%; }
-  .select-field, .input-field { width: 100%; min-height: 44px; font-size: 16px; }
-  .wheel-stats-pills { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .4rem; }
-  .wheel-stats-pills .stat-pill { justify-content: center; min-width: 0; text-align: center; }
+  .wheel-status-banner { padding: .75rem .85rem; }
+  .wheel-status-headline { font-size: 1.02rem; }
+  .wheel-status-sub { font-size: .8rem; line-height: 1.4; }
+  .multiplier-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .45rem;
+    text-align: center;
+  }
+  .spin-cta-button {
+    min-height: 50px;
+    width: 100%;
+    font-size: 1.05rem;
+    padding: .85rem 1rem;
+  }
+  .wheel-filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .wheel-filter-row .control-group { width: 100%; min-width: 0; }
+  .select-field, .input-field, .textarea-field {
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px; /* Prevents iOS auto-zoom on focus */
+  }
+  .wheel-stats-pills { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .38rem; }
+  .wheel-stats-pills .stat-pill {
+    justify-content: center;
+    min-width: 0;
+    text-align: center;
+    padding: .35rem .4rem;
+    font-size: .72rem;
+  }
   .wheel-stats-pills #btnResetAnsweredQuestions { grid-column: 1 / -1; min-height: 42px; }
-  .question-stage-card { padding: .85rem; }
-  .question-header-bar { align-items: flex-start; flex-direction: column; gap: .65rem; }
+
+  /* Question stage box on mobile */
+  .question-stage-card { padding: .85rem .75rem; }
+  .question-empty-state { padding: 1.4rem .5rem; }
+  .question-header-bar { align-items: stretch; flex-direction: column; gap: .6rem; padding-bottom: .75rem; }
   .question-badges { gap: .35rem; }
-  .q-badge { font-size: .66rem; padding: .3rem .52rem; }
-  .timer-cluster { width: 100%; justify-content: space-between; }
-  .timer-cluster .btn { min-height: 40px; }
-  .question-prompt-box { padding: .9rem; font-size: 1.05rem; line-height: 1.5; }
-  .mcq-options-grid { grid-template-columns: 1fr; gap: .5rem; }
-  .mcq-option-btn { min-height: 54px; text-align: left; }
+  .q-badge { font-size: .66rem; padding: .28rem .52rem; }
+  .timer-cluster { width: 100%; justify-content: space-between; padding: .35rem .65rem; }
+  .timer-cluster .btn { min-height: 38px; padding: .35rem .75rem; }
+  .question-prompt-box {
+    margin: .85rem 0;
+    padding: .9rem;
+    font-size: 1.02rem;
+    line-height: 1.48;
+  }
+  .mcq-options-grid { grid-template-columns: 1fr; gap: .5rem; margin-bottom: .95rem; }
+  .mcq-option-btn {
+    min-height: 52px;
+    padding: .75rem .85rem;
+    gap: .7rem;
+    font-size: .95rem;
+    text-align: left;
+  }
+  .mcq-letter { width: 32px; height: 32px; font-size: .9rem; border-radius: 8px; }
   .short-answer-input-row { width: 100%; }
-  .host-scoring-bar { padding: .7rem; }
-  .scoring-top-row { display: flex; flex-direction: column; align-items: stretch; gap: .6rem; }
-  .scoring-contender-select { display: flex; flex-direction: column; align-items: stretch; gap: .35rem; }
-  .scoring-contender-select select { width: 100% !important; }
-  .scoring-top-row > div:last-child { display: grid !important; grid-template-columns: 1fr 1fr; }
-  .scoring-top-row .btn { min-height: 44px; }
+  .answer-reveal-box { padding: .85rem .95rem; margin-bottom: .95rem; }
+  .answer-reveal-text { font-size: 1.05rem; word-break: break-word; }
+  .answer-reveal-ref { font-size: .8rem; line-height: 1.45; word-break: break-word; }
+
+  /* Host scoring bar on mobile */
+  .host-scoring-bar { padding: .75rem; gap: .7rem; }
+  .scoring-top-row { display: flex; flex-direction: column; align-items: stretch; gap: .55rem; }
+  .scoring-contender-select { display: flex; flex-direction: column; align-items: stretch; gap: .3rem; font-size: .8rem; }
+  .scoring-contender-select select { width: 100% !important; min-width: 0 !important; }
+  .scoring-top-row > div:last-child { display: grid !important; grid-template-columns: 1fr 1fr; gap: .45rem; }
+  .scoring-top-row .btn { min-height: 42px; }
   .scoring-buttons-row { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
-  .scoring-buttons-row .btn { min-height: 48px; margin-left: 0 !important; padding: .55rem .45rem; font-size: .78rem; line-height: 1.25; }
+  .scoring-buttons-row .btn {
+    min-height: 46px;
+    margin-left: 0 !important;
+    padding: .5rem .45rem;
+    font-size: .78rem;
+    line-height: 1.22;
+    text-align: center;
+  }
   #btnMarkCompleteNext { grid-column: 1 / -1; }
-  .scoreboard-card, .tracker-card { padding: .85rem; }
-  .card-section-header { align-items: flex-start; flex-wrap: wrap; gap: .45rem; }
+
+  /* Scoreboard & Question Tracker on mobile */
+  .scoreboard-card, .tracker-card { padding: .85rem .75rem; }
+  .card-section-header { align-items: center; flex-wrap: wrap; gap: .45rem; margin-bottom: .75rem; }
   .card-section-header > div { margin-left: auto; }
-  .contender-item { padding: .65rem; gap: .4rem; }
-  .contender-name { font-size: .86rem; }
-  .contender-meta { font-size: .68rem; }
-  .contender-score { min-width: 36px; font-size: 1rem; }
-  .question-pills-grid { grid-template-columns: repeat(5, minmax(0,1fr)); max-height: 250px; }
-  .q-grid-pill { min-height: 42px; }
+  .contenders-list { max-height: none; overflow: visible; }
+  .contender-item { padding: .65rem .7rem; gap: .5rem; }
+  .contender-name { font-size: .9rem; }
+  .contender-meta { font-size: .71rem; }
+  .contender-score { min-width: 34px; font-size: 1.08rem; }
+  .score-nudge-btns { flex-direction: row; gap: .35rem; }
+  .nudge-btn {
+    width: 34px;
+    height: 34px;
+    font-size: .95rem;
+    border-radius: 7px;
+  }
+  .question-pills-grid { grid-template-columns: repeat(5, minmax(0,1fr)); max-height: none; overflow: visible; }
+  .q-grid-pill { min-height: 44px; }
+
+  /* Modals & Full Mobile Admin Dashboard */
   .modal-backdrop { padding: 0; align-items: stretch; }
-  .modal-shell { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; }
-  #adminPasswordBackdrop { padding: 1rem; align-items: center; }
-  #adminPasswordBackdrop .admin-password-shell { width: 100%; height: auto; max-height: calc(100dvh - 2rem); border-radius: 14px; }
-  .modal-header { padding: .75rem; gap: .5rem; }
-  .modal-title { font-size: .95rem; }
-  .modal-header .btn { min-height: 40px; flex-shrink: 0; }
-  .modal-body { padding: .75rem; }
-  .admin-tabs { padding: .55rem .65rem; gap: .35rem; flex-wrap: nowrap; overflow-x: auto; }
-  .admin-tab-btn { min-height: 42px; padding: .45rem .7rem; white-space: nowrap; }
-  .admin-split-grid { grid-template-columns: minmax(0,1fr); gap: .75rem; }
-  .admin-form-card { min-width: 0; padding: .85rem; }
-  .form-row-2 { grid-template-columns: 1fr 1fr; gap: .5rem; }
-  .admin-q-item { padding: .7rem; }
+  .modal-shell {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+  #adminPasswordBackdrop { padding: .85rem; align-items: center; }
+  #adminPasswordBackdrop .admin-password-shell {
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 1.7rem);
+    border-radius: 14px;
+    border: 1px solid #e3dbcf;
+  }
+  .admin-password-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+  }
+  .admin-password-actions .btn { min-height: 44px; }
+
+  .modal-header {
+    padding: .75rem .85rem;
+    gap: .5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .modal-title { font-size: .92rem; line-height: 1.25; }
+  .modal-header .btn { min-height: 38px; padding: .35rem .65rem; flex-shrink: 0; }
+  .modal-body {
+    padding: .75rem;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2.5rem;
+  }
+
+  /* Sticky scrollable Admin Tabs */
+  .admin-tabs {
+    padding: .5rem .65rem;
+    gap: .4rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .admin-tabs::-webkit-scrollbar { display: none; }
+  .admin-tab-btn {
+    min-height: 40px;
+    padding: .45rem .75rem;
+    font-size: .8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Admin Forms & Cards */
+  .admin-split-grid { grid-template-columns: minmax(0,1fr); gap: .9rem; }
+  .admin-form-card { min-width: 0; padding: .9rem .8rem; gap: .75rem; }
+  .form-row-2 { grid-template-columns: 1fr 1fr; gap: .55rem; }
+  .admin-form-card input[type="radio"],
+  .admin-form-card input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--dlso-red);
+  }
+  .admin-form-card .btn { min-height: 44px; }
+
+  /* Admin Question Toolbar & List */
+  .admin-q-toolbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: .55rem !important;
+  }
+  #adminSearchQuestions {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .admin-q-bulk-btns {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: .45rem !important;
+    width: 100%;
+  }
+  .admin-q-bulk-btns .btn {
+    min-height: 40px;
+    justify-content: center;
+    text-align: center;
+  }
+  .admin-q-bulk-btns #btnResetDefaultQuestions {
+    grid-column: 1 / -1;
+  }
+  #adminQuestionsList,
+  .admin-questions-list {
+    max-height: none !important;
+    overflow: visible !important;
+    padding-right: 0 !important;
+  }
+
+  /* Admin Question Card & Contender Row stack cleanly on mobile */
+  .admin-q-item {
+    padding: .8rem;
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: .7rem;
+  }
   .admin-q-item > div { min-width: 0; }
+  .admin-q-item-actions {
+    flex-direction: row !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .4rem !important;
+    width: 100%;
+    padding-top: .55rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .admin-q-item-actions .btn {
+    min-height: 38px;
+    justify-content: center;
+  }
+  .admin-contender-row {
+    gap: .6rem;
+  }
+  .admin-contender-actions {
+    display: grid !important;
+    grid-template-columns: 44px 44px 1fr 48px;
+    gap: .4rem !important;
+    width: 100%;
+    padding-top: .5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .admin-contender-actions .btn {
+    min-height: 38px;
+    justify-content: center;
+  }
+
+  /* Winner Podium on mobile */
+  .podium-stage {
+    gap: .5rem;
+    margin: 1.25rem 0 1rem;
+    min-height: 190px;
+  }
+  .podium-column {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  .podium-avatar { font-size: 1.75rem; }
+  .podium-name {
+    font-size: .86rem;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .podium-score { font-size: .8rem; }
+  .podium-pillar { font-size: 1.45rem; border-radius: 10px 10px 0 0; }
+  .podium-1 .podium-pillar { height: 115px; }
+  .podium-2 .podium-pillar { height: 88px; }
+  .podium-3 .podium-pillar { height: 68px; }
+
   .toast-container { left: .6rem; right: .6rem; top: .6rem; bottom: auto; }
   .toast-msg { width: 100%; }
 }
 
-@media (max-width: 380px) {
-  .game-layout { padding-right: .4rem; padding-left: .4rem; }
-  .header-actions .btn, .header-actions .stat-pill { font-size: .68rem !important; }
+@media (max-width: 420px) {
+  .game-layout { padding-right: .45rem; padding-left: .45rem; }
+  .header-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wheel-filter-row { grid-template-columns: 1fr; }
   .scoring-buttons-row { grid-template-columns: 1fr; }
   .scoring-buttons-row .btn, #btnMarkCompleteNext { grid-column: auto; }
   .question-pills-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }

@@ -460,9 +460,9 @@
 
             <!-- Right: Question Bank List & Bulk Tools -->
             <div class="admin-questions-table-wrap">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+              <div class="admin-q-toolbar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
                 <input type="text" id="adminSearchQuestions" class="input-field" style="max-width:280px;" placeholder="🔍 Search questions or categories..." />
-                <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <div class="admin-q-bulk-btns" style="display:flex; gap:0.45rem; flex-wrap:wrap;">
                   <button class="btn btn-sm" id="btnExportQuestions" title="Download Question Bank as JSON">⬇ Export JSON</button>
                   <label class="btn btn-sm" style="cursor:pointer;">
                     ⬆ Import JSON
@@ -474,7 +474,7 @@
                 </div>
               </div>
 
-              <div id="adminQuestionsList" style="display:flex; flex-direction:column; gap:0.65rem; max-height:520px; overflow-y:auto; padding-right:4px;">
+              <div id="adminQuestionsList" class="admin-questions-list" style="display:flex; flex-direction:column; gap:0.65rem; max-height:520px; overflow-y:auto; padding-right:4px;">
                 <!-- Populated dynamically -->
               </div>
             </div>
