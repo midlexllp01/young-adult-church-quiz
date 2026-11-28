@@ -389,7 +389,7 @@ const DEFAULT_CONTENDERS = [
 
 const DEFAULT_SETTINGS = {
   orgName: 'CHRISTIAN BIBLE QUIZ',
-  gameTitle: 'YOUNG ADULT CHURCH QUIZ',
+  gameTitle: 'BIBLE QUIZ STAR SEARCH 66',
   gameSubtitle: 'Christian Bible Quiz & Wheel Game Show',
   customLogoDataUrl: '',
   removeAnsweredFromWheel: true,
@@ -405,6 +405,7 @@ const DEFAULT_SETTINGS = {
 const LEGACY_DEFAULT_SUBTITLE = '50-Question Book of Daniel Quiz & Wheel Challenge';
 const LEGACY_DANIEL_SUBTITLE = '20 Youth Discussion Questions from the Book of Daniel';
 const LEGACY_GAME_TITLE = 'DANIEL ON THE WHEELS';
+const LEGACY_YOUNG_ADULT_TITLE = 'YOUNG ADULT CHURCH QUIZ';
 const LEGACY_ORG_NAME = 'DLSO BENIN REGION';
 const LEGACY_FIRST_QUESTION_PROMPT = 'In the third year of the reign of which king of Judah did Nebuchadnezzar king of Babylon come unto Jerusalem and besiege it?';
 const LEGACY_DANIEL_DISCUSSION_FIRST_PROMPT = "Daniel 1:8: Daniel purposed in his heart not to defile himself with the king's delicacies. What does Daniel's decision teach young people about conviction, self-discipline and refusing to compromise their values in a society that celebrates ungodliness?";
@@ -428,7 +429,11 @@ function upgradeLegacyBrandingAndContenders() {
     state.settings.orgName = DEFAULT_SETTINGS.orgName;
     changed = true;
   }
-  if (!state.settings.gameTitle || state.settings.gameTitle === LEGACY_GAME_TITLE) {
+  if (
+    !state.settings.gameTitle ||
+    state.settings.gameTitle === LEGACY_GAME_TITLE ||
+    state.settings.gameTitle === LEGACY_YOUNG_ADULT_TITLE
+  ) {
     state.settings.gameTitle = DEFAULT_SETTINGS.gameTitle;
     changed = true;
   }
@@ -1668,7 +1673,7 @@ function advanceToNextContender() {
 // ==========================================
 function renderBrandingAndHeader() {
   document.getElementById('orgTitleDisplay').textContent = state.settings.orgName || 'CHRISTIAN BIBLE QUIZ';
-  document.getElementById('gameTitleDisplay').textContent = state.settings.gameTitle || 'YOUNG ADULT CHURCH QUIZ';
+  document.getElementById('gameTitleDisplay').textContent = state.settings.gameTitle || 'BIBLE QUIZ STAR SEARCH 66';
   document.getElementById('gameSubtitleDisplay').textContent =
     state.settings.gameSubtitle || DEFAULT_QUESTION_SUBTITLE;
 
@@ -2488,7 +2493,7 @@ function initEvents() {
   document.getElementById('settingsForm').addEventListener('submit', (e) => {
     e.preventDefault();
     state.settings.orgName = document.getElementById('setOrgName').value.trim() || 'CHRISTIAN BIBLE QUIZ';
-    state.settings.gameTitle = document.getElementById('setGameTitle').value.trim() || 'YOUNG ADULT CHURCH QUIZ';
+    state.settings.gameTitle = document.getElementById('setGameTitle').value.trim() || 'BIBLE QUIZ STAR SEARCH 66';
     state.settings.gameSubtitle = document.getElementById('setGameSubtitle').value.trim();
     saveState();
     renderAll();
