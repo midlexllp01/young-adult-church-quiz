@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DLSO Benin Region — Young Adult Church Quiz | Christian Bible Quiz Game Show</title>
+  <title>Young Adult Church Quiz | Christian Bible Quiz Game Show</title>
+  <meta name="description" content="Young Adult Church Quiz — Interactive Christian Bible Quiz &amp; Spinning Wheel Game Show" />
+  <meta property="og:title" content="Young Adult Church Quiz | Christian Bible Quiz Game Show" />
+  <meta property="og:description" content="Interactive Christian Bible Quiz &amp; Spinning Wheel Game Show" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Young Adult Church Quiz | Christian Bible Quiz Game Show" />
+  <meta name="twitter:description" content="Interactive Christian Bible Quiz &amp; Spinning Wheel Game Show" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
@@ -19,14 +26,14 @@
   <!-- Top Broadcast Header -->
   <header class="app-header">
     <div class="brand-cluster">
-      <div class="logo-wrapper" id="headerLogoWrapper" title="DLSO Benin Region Emblem">
-        <img id="headerLogoImg" src="dlso-logo.png" alt="DLSO Logo" onerror="this.style.display='none'; document.getElementById('headerFallbackSvg').style.display='block';" />
-        <!-- High-precision fallback SVG matching DLSO shield + red cross + open Bible -->
+      <div class="logo-wrapper" id="headerLogoWrapper" title="Young Adult Church Quiz Emblem">
+        <img id="headerLogoImg" src="dlso-logo.png" alt="Quiz Logo" onerror="this.style.display='none'; document.getElementById('headerFallbackSvg').style.display='block';" />
+        <!-- High-precision fallback SVG -->
         <svg id="headerFallbackSvg" style="display:none;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <line x1="60" y1="3" x2="60" y2="23" stroke="#e61919" stroke-width="5" stroke-linecap="round"/>
           <line x1="51" y1="10" x2="69" y2="10" stroke="#e61919" stroke-width="5" stroke-linecap="round"/>
           <path d="M60 20 C75 28, 95 20, 110 38 C98 48, 102 82, 92 95 C78 106, 66 108, 60 116 C54 108, 42 106, 28 95 C18 82, 22 48, 10 38 C25 20, 45 28, 60 20 Z" fill="#16092e" stroke="#e61919" stroke-width="4"/>
-          <text x="60" y="76" text-anchor="middle" fill="#ffffff" font-family="Impact, Arial Black, sans-serif" font-size="38" font-weight="900" letter-spacing="1">DLSO</text>
+          <text x="60" y="76" text-anchor="middle" fill="#ffffff" font-family="Impact, Arial Black, sans-serif" font-size="34" font-weight="900" letter-spacing="1">QUIZ</text>
           <path d="M22 86 Q41 80 60 88 Q79 80 98 86" fill="none" stroke="#ffffff" stroke-width="4"/>
           <line x1="8" y1="89" x2="112" y2="89" stroke="#16092e" stroke-width="2"/>
         </svg>
@@ -34,7 +41,7 @@
       <div class="brand-titles">
         <div class="org-badge">
           <span class="cross-dot">✚</span>
-          <span id="orgTitleDisplay">DLSO BENIN REGION</span>
+          <span id="orgTitleDisplay">CHRISTIAN BIBLE QUIZ</span>
         </div>
         <h1 class="game-title" id="gameTitleDisplay">YOUNG ADULT CHURCH QUIZ</h1>
         <p class="game-subtitle" id="gameSubtitleDisplay">Christian Bible Quiz &amp; Wheel Game Show</p>
@@ -344,7 +351,7 @@
     <div class="modal-shell">
       <div class="modal-header">
         <div class="modal-title" id="adminModalTitle">
-          <span>⚙️ DLSO Benin Region — Game Show Admin Portal</span>
+          <span>⚙️ Young Adult Church Quiz — Game Show Admin Portal</span>
         </div>
         <button class="btn btn-sm btn-danger" id="btnCloseAdmin">✕ Close Admin</button>
       </div>
@@ -536,8 +543,8 @@
                 🏛 Branding &amp; Event Details
               </h3>
               <div class="control-group">
-                <label for="setOrgName">Region / Organization Title</label>
-                <input type="text" id="setOrgName" class="input-field" value="DLSO BENIN REGION" />
+                <label for="setOrgName">Ministry / Organization Title</label>
+                <input type="text" id="setOrgName" class="input-field" value="CHRISTIAN BIBLE QUIZ" />
               </div>
               <div class="control-group">
                 <label for="setGameTitle">Main Game Show Title</label>
@@ -624,7 +631,7 @@
   <div class="modal-backdrop" id="podiumModalBackdrop" role="dialog" aria-modal="true">
     <div class="modal-shell" style="max-width:740px; text-align:center;">
       <div class="modal-header">
-        <div class="modal-title">🏆 DLSO Benin Region — Championship Standings</div>
+        <div class="modal-title">🏆 Young Adult Church Quiz — Championship Standings</div>
         <button class="btn btn-sm btn-danger" id="btnClosePodium">✕ Close</button>
       </div>
       <div class="modal-body">
