@@ -375,6 +375,366 @@ const DEFAULT_QUESTIONS = [
     "answer": "A smoking firepot (oven) and a blazing torch",
     "reference": "Genesis 15:17 — \"When the sun had set and darkness had fallen, a smoking firepot with a blazing torch appeared and passed between the pieces.\"",
     "answered": false
+  },
+  {
+    "id": "q21",
+    "type": "mcq",
+    "category": "Old Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In the Book of Exodus, who were the two master craftsmen filled with the Spirit of God in wisdom and skill to design and construct the Tabernacle and its sacred furnishings?",
+    "options": [
+      "Bezalel and Oholiab",
+      "Hur and Joshua",
+      "Eldad and Medad",
+      "Caleb and Nahshon"
+    ],
+    "correctIndex": 0,
+    "answer": "Bezalel and Oholiab",
+    "reference": "Exodus 31:2–6; 35:30–35 — \"See, I have chosen Bezalel son of Uri... and I have appointed Oholiab son of Ahisamach, of the tribe of Dan, to help him.\"",
+    "answered": false
+  },
+  {
+    "id": "q22",
+    "type": "mcq",
+    "category": "New Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In Acts 20, which young man in Troas fell from a third-story window after sinking into a deep sleep while Paul preached past midnight, and was miraculously restored to life?",
+    "options": [
+      "Trophimus",
+      "Eutychus",
+      "Sosthenes",
+      "Jason"
+    ],
+    "correctIndex": 1,
+    "answer": "Eutychus",
+    "reference": "Acts 20:9–12 — \"Seated in a window was a young man named Eutychus, who was sinking into a deep sleep as Paul talked on and on. When he was sound asleep, he fell to the ground from the third story and was picked up dead.\"",
+    "answered": false
+  },
+  {
+    "id": "q23",
+    "type": "mcq",
+    "category": "Old Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "Which king of Moab hired the diviner Balaam son of Beor to pronounce a curse on the Israelites as they camped in the plains of Moab?",
+    "options": [
+      "Sihon",
+      "Og",
+      "Balak",
+      "Agag"
+    ],
+    "correctIndex": 2,
+    "answer": "Balak",
+    "reference": "Numbers 22:2–6 — \"Balak son of Zippor, who was king of Moab at that time, sent messengers to summon Balaam son of Beor...\"",
+    "answered": false
+  },
+  {
+    "id": "q24",
+    "type": "mcq",
+    "category": "New Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "Which tax collector called by Jesus while sitting at his tax booth in Capernaum is also identified in the Gospels of Mark and Luke as \"Levi son of Alphaeus\"?",
+    "options": [
+      "Zacchaeus",
+      "Matthew",
+      "Bartholomew",
+      "Thaddaeus"
+    ],
+    "correctIndex": 1,
+    "answer": "Matthew",
+    "reference": "Matthew 9:9; Mark 2:14 — \"As Jesus went on from there, he saw a man named Matthew sitting at the tax collector’s booth. 'Follow me,' he told him, and Matthew got up and followed him.\"",
+    "answered": false
+  },
+  {
+    "id": "q25",
+    "type": "mcq",
+    "category": "Old Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In 1 Samuel 21, at which Philistine city did David pretend to be insane—making marks on the doors of the gate and letting saliva run down his beard—out of fear of King Achish?",
+    "options": [
+      "Ashkelon",
+      "Ekron",
+      "Gath",
+      "Ashdod"
+    ],
+    "correctIndex": 2,
+    "answer": "Gath",
+    "reference": "1 Samuel 21:10–13 — \"So he pretended to be insane in their presence; and while he was in their hands he acted like a madman, making marks on the doors of the gate and letting saliva run down his beard.\"",
+    "answered": false
+  },
+  {
+    "id": "q26",
+    "type": "mcq",
+    "category": "New Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "Which of the seven churches in Revelation 2–3 was commended for its love and service but rebuked for tolerating \"that woman Jezebel, who calls herself a prophet\"?",
+    "options": [
+      "Smyrna",
+      "Thyatira",
+      "Philadelphia",
+      "Sardis"
+    ],
+    "correctIndex": 1,
+    "answer": "Thyatira",
+    "reference": "Revelation 2:18–20 — \"To the angel of the church in Thyatira write... Nevertheless, I have this against you: You tolerate that woman Jezebel, who calls herself a prophet.\"",
+    "answered": false
+  },
+  {
+    "id": "q27",
+    "type": "mcq",
+    "category": "Old Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In the Book of Ruth, what name did Naomi ask the women of Bethlehem to call her upon returning from Moab because \"the Almighty has made my life very bitter\"?",
+    "options": [
+      "Orpah",
+      "Mara",
+      "Peninnah",
+      "Keziah"
+    ],
+    "correctIndex": 1,
+    "answer": "Mara",
+    "reference": "Ruth 1:20 — \"'Don’t call me Naomi,' she told them. 'Call me Mara, because the Almighty has made my life very bitter.'\"",
+    "answered": false
+  },
+  {
+    "id": "q28",
+    "type": "mcq",
+    "category": "New Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "Who was the runaway servant of Philemon on whose behalf Paul wrote a New Testament letter, appealing that he be welcomed back \"no longer as a slave, but better than a slave, as a dear brother\"?",
+    "options": [
+      "Epaphras",
+      "Onesimus",
+      "Archippus",
+      "Demas"
+    ],
+    "correctIndex": 1,
+    "answer": "Onesimus",
+    "reference": "Philemon 1:10–16 — \"I appeal to you for my son Onesimus, who became my son while I was in chains... no longer as a slave, but better than a slave, as a dear brother.\"",
+    "answered": false
+  },
+  {
+    "id": "q29",
+    "type": "mcq",
+    "category": "Old Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In 2 Kings 5, which commander of the army of the king of Aram (Syria) was cured of leprosy after dipping himself seven times in the Jordan River at the instruction of the prophet Elisha?",
+    "options": [
+      "Hazael",
+      "Ben-Hadad",
+      "Naaman",
+      "Rabshakeh"
+    ],
+    "correctIndex": 2,
+    "answer": "Naaman",
+    "reference": "2 Kings 5:1, 14 — \"So he went down and dipped himself in the Jordan seven times, as the man of God had told him, and his flesh was restored and became clean like that of a young boy.\"",
+    "answered": false
+  },
+  {
+    "id": "q30",
+    "type": "mcq",
+    "category": "New Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In Acts 28, after surviving a shipwreck on the island of Malta, what venomous creature fastened itself onto Paul's hand as he placed brushwood on the fire, yet caused him no harm?",
+    "options": [
+      "A scorpion",
+      "A viper",
+      "A horned centipede",
+      "A black widow spider"
+    ],
+    "correctIndex": 1,
+    "answer": "A viper",
+    "reference": "Acts 28:3–6 — \"Paul gathered a pile of brushwood and, as he put it on the fire, a viper, driven out by the heat, fastened itself on his hand.\"",
+    "answered": false
+  },
+  {
+    "id": "q31",
+    "type": "mcq",
+    "category": "Old Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "According to Proverbs 30:1 and 31:1, which two named sages—besides Solomon—contributed the inspired sayings and royal oracles that conclude the Book of Proverbs?",
+    "options": [
+      "Agur and King Lemuel",
+      "Ethan and Heman",
+      "Asaph and Jeduthun",
+      "Baruch and Seraiah"
+    ],
+    "correctIndex": 0,
+    "answer": "Agur and King Lemuel",
+    "reference": "Proverbs 30:1; 31:1 — \"The sayings of Agur son of Jakeh—an inspired utterance... The sayings of King Lemuel—an inspired utterance his mother taught him.\"",
+    "answered": false
+  },
+  {
+    "id": "q32",
+    "type": "mcq",
+    "category": "New Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In John 19:39, which member of the Jewish Ruling Council who had earlier visited Jesus at night brought about seventy-five pounds of myrrh and aloes to assist Joseph of Arimathea in burying Jesus?",
+    "options": [
+      "Gamaliel",
+      "Nicodemus",
+      "Simon the Pharisee",
+      "Jairus"
+    ],
+    "correctIndex": 1,
+    "answer": "Nicodemus",
+    "reference": "John 19:39–40 — \"He was accompanied by Nicodemus, the man who earlier had visited Jesus at night. Nicodemus brought a mixture of myrrh and aloes, about seventy-five pounds.\"",
+    "answered": false
+  },
+  {
+    "id": "q33",
+    "type": "mcq",
+    "category": "Old Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In Joshua 7, who brought defeat on Israel at Ai by secretly taking a beautiful Babylonian robe, two hundred shekels of silver, and a bar of gold from the devoted plunder of Jericho?",
+    "options": [
+      "Zelophehad",
+      "Achan",
+      "Zimri",
+      "Carmi"
+    ],
+    "correctIndex": 1,
+    "answer": "Achan",
+    "reference": "Joshua 7:1, 20–21 — \"Achan replied, 'It is true! I have sinned against the Lord, the God of Israel... When I saw in the plunder a beautiful robe from Babylonia, two hundred shekels of silver and a bar of gold weighing fifty shekels, I coveted them and took them.'\"",
+    "answered": false
+  },
+  {
+    "id": "q34",
+    "type": "mcq",
+    "category": "New Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In 2 Timothy 1:5, what were the names of Timothy's grandmother and mother, whom Paul commends for the \"sincere faith\" that first lived in them?",
+    "options": [
+      "Elizabeth and Mary",
+      "Lois and Eunice",
+      "Euodia and Syntyche",
+      "Tryphena and Tryphosa"
+    ],
+    "correctIndex": 1,
+    "answer": "Lois and Eunice",
+    "reference": "2 Timothy 1:5 — \"I am reminded of your sincere faith, which first lived in your grandmother Lois and in your mother Eunice and, I am persuaded, now lives in you also.\"",
+    "answered": false
+  },
+  {
+    "id": "q35",
+    "type": "mcq",
+    "category": "Old Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In Jonah 1:3, to which distant port city did the prophet Jonah board a ship at Joppa in his attempt to flee from the Lord instead of preaching to Nineveh?",
+    "options": [
+      "Tyre",
+      "Tarshish",
+      "Sidon",
+      "Cyrene"
+    ],
+    "correctIndex": 1,
+    "answer": "Tarshish",
+    "reference": "Jonah 1:3 — \"But Jonah ran away from the Lord and headed for Tarshish. He went down to Joppa, where he found a ship bound for that port.\"",
+    "answered": false
+  },
+  {
+    "id": "q36",
+    "type": "mcq",
+    "category": "New Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In Mark 10:46, what was the name of the blind beggar (the son of Timaeus) sitting by the roadside outside Jericho who cried out, \"Jesus, Son of David, have mercy on me!\" and received his sight?",
+    "options": [
+      "Bartimaeus",
+      "Aeneas",
+      "Simon of Cyrene",
+      "Malchus"
+    ],
+    "correctIndex": 0,
+    "answer": "Bartimaeus",
+    "reference": "Mark 10:46–52 — \"...a blind man, Bartimaeus (which means 'son of Timaeus'), was sitting by the roadside begging.\"",
+    "answered": false
+  },
+  {
+    "id": "q37",
+    "type": "mcq",
+    "category": "Old Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "According to Esther 2:7, by what Hebrew name (meaning \"myrtle\") was Queen Esther originally known when she was raised by her cousin Mordecai in Susa?",
+    "options": [
+      "Vashti",
+      "Hadassah",
+      "Zeresh",
+      "Abishag"
+    ],
+    "correctIndex": 1,
+    "answer": "Hadassah",
+    "reference": "Esther 2:7 — \"Mordecai had a cousin named Hadassah, whom he had brought up because she had neither father nor mother. This young woman, who was also known as Esther, had a lovely figure and was beautiful.\"",
+    "answered": false
+  },
+  {
+    "id": "q38",
+    "type": "mcq",
+    "category": "New Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In Acts 18:24, which eloquent Jewish believer from Alexandria is described as \"a learned man, with a thorough knowledge of the Scriptures\" who powerfully refuted opponents in public debate?",
+    "options": [
+      "Barnabas",
+      "Apollos",
+      "Silas (Silvanus)",
+      "Agabus"
+    ],
+    "correctIndex": 1,
+    "answer": "Apollos",
+    "reference": "Acts 18:24–28 — \"Meanwhile a Jew named Apollos, a native of Alexandria, came to Ephesus. He was a learned man, with a thorough knowledge of the Scriptures.\"",
+    "answered": false
+  },
+  {
+    "id": "q39",
+    "type": "mcq",
+    "category": "Old Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "According to Nehemiah 1:11, what trusted high-ranking position did Nehemiah hold in the citadel of Susa under the Persian King Artaxerxes before leaving to rebuild Jerusalem's walls?",
+    "options": [
+      "Chief Scribe",
+      "Royal Cupbearer",
+      "Captain of the Guard",
+      "Royal Treasurer"
+    ],
+    "correctIndex": 1,
+    "answer": "Royal Cupbearer",
+    "reference": "Nehemiah 1:11; 2:1 — \"I was cupbearer to the king. In the month of Nisan in the twentieth year of King Artaxerxes, when wine was brought for him, I took the wine and gave it to the king.\"",
+    "answered": false
+  },
+  {
+    "id": "q40",
+    "type": "mcq",
+    "category": "New Testament",
+    "points": 10,
+    "timer": 30,
+    "prompt": "In Acts 17:22–23, before which famous Athenian council and hill did Paul proclaim the Creator God after referencing their altar inscribed \"TO AN UNKNOWN GOD\"?",
+    "options": [
+      "The Sanhedrin",
+      "The Areopagus (Mars' Hill)",
+      "The Forum of Appius",
+      "The Theater of Ephesus"
+    ],
+    "correctIndex": 1,
+    "answer": "The Areopagus (Mars' Hill)",
+    "reference": "Acts 17:22–23 — \"Paul then stood up in the meeting of the Areopagus and said: 'People of Athens! I see that in every way you are very religious. For as I walked around and looked carefully at your objects of worship, I even found an altar with this inscription: TO AN UNKNOWN GOD.'\"",
+    "answered": false
   }
 ];
 
@@ -460,7 +820,8 @@ function isLegacyDefaultQuestionBank(questions) {
   const firstPrompt = questions[0]?.prompt || '';
   return (
     (questions.length === 50 && questions[0]?.id === 'q1' && firstPrompt === LEGACY_FIRST_QUESTION_PROMPT) ||
-    (questions.length === 20 && questions[0]?.id === 'q1' && firstPrompt === LEGACY_DANIEL_DISCUSSION_FIRST_PROMPT)
+    (questions.length === 20 && questions[0]?.id === 'q1' && firstPrompt === LEGACY_DANIEL_DISCUSSION_FIRST_PROMPT) ||
+    (questions.length === 20 && questions[0]?.id === 'q1' && firstPrompt === DEFAULT_QUESTIONS[0].prompt)
   );
 }
 
